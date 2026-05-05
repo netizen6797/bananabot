@@ -573,7 +573,7 @@ async def promo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     first_name = user.first_name or ""
 
     if not context.args:
-    await update.message.reply_text("❌ Использование: /promo [код]\nПример: /promo BANANA100")
+        await update.message.reply_text("❌ Использование: /promo [код]\nПример: /promo BANANA100")
         return
 
     code = context.args[0].upper()
@@ -600,7 +600,7 @@ async def promo(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text(
         f"🎉 [{user.first_name}](tg://user?id={user_id}), ты активировал промокод {code}!\n"
-         + "\n".join(message_parts) +
+        + "\n".join(message_parts) +
         f"\nТекущий размер - {new_size:.1f} см! 🍌",
         parse_mode='Markdown'
     )
